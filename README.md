@@ -1,112 +1,120 @@
-# Sistema Web de Control de Activos e Inventario TI 💻
+# SIED — Sistema de Inventario
 
-Sistema web desarrollado para el **GAD Cantonal Guaranda**, orientado a la gestión, control y auditoría de activos tecnológicos e infraestructura TI de la institución. Incluye un motor de búsqueda avanzada indexado que facilita la localización rápida de equipos y datos durante procesos de auditoría.
+**Prototipo funcional** desarrollado para el **GAD Cantonal Guaranda**. Sistema web de gestión de insumos de oficina que permite registrar, consultar, editar y eliminar inventario, con control de acceso por usuarios y exportación de reportes a PDF.
 
-## ✨ Características
+> Este es un prototipo funcional. No es un sistema en producción.
 
-- 🔐 **Autenticación de usuarios** con sesiones y control de acceso por tipo de usuario (roles).
-- 🔎 **Motor de búsqueda avanzada** con índices optimizados para auditorías de infraestructura.
-- 📊 **Dashboard con gráficos** (Chart.js) para visualizar el estado del inventario.
-- 🗂️ **Gestión de activos e inventario TI** (registro, consulta, actualización).
-- 🏗️ **Arquitectura en 3 capas (MVC)** para separar presentación, lógica de negocio y acceso a datos.
-
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 | Capa | Tecnología |
-|---|---|
-| Backend | PHP |
-| Base de datos | MySQL |
-| Servidor | Apache |
-| Frontend | Bootstrap, HTML, CSS, JavaScript |
-| Gráficos | Chart.js |
-| Arquitectura | MVC (3 capas) |
+|------|------------|
+| Backend | PHP 8.2 |
+| Base de datos | MySQL / MariaDB |
+| Frontend | Bootstrap 5, HTML, CSS, JavaScript |
+| Tipografía | Playfair Display, Source Sans Pro, JetBrains Mono |
 
-## 📁 Estructura del proyecto
+## Funcionalidades
+
+- Inicio de sesión con autenticación
+- Registro, edición y eliminación de insumos
+- Búsqueda avanzada de insumos
+- Gestión de usuarios (solo administradores)
+- Exportación de reportes a PDF
+- Respaldos de base de datos
+- Interfaz responsiva con diseño personalizado
+
+## Estructura del Proyecto
 
 ```
-├── conexion.php          # Configuración de conexión a la base de datos
-├── index.php             # Página de login
-├── principal.php         # Panel principal (tras autenticación)
+├── config/
+│   └── database.php       # Conexión DB, CSRF, validación, logs
+├── includes/
+│   ├── auth.php           # Verificación de sesión
+│   ├── header.php         # HTML head + navbar
+│   ├── sidebar.php        # Navegación lateral
+│   └── footer.php         # Scripts + cierre
+├── respaldos/
+│   ├── Crespaldo.php      # Crear respaldo
+│   └── Grespaldo.php      # Generar respaldo
 ├── css/
-│   └── styles.css
-├── js/
-│   ├── scripts.js
-│   └── chart-area-demo.js
-├── assets/
-│   └── img/
-└── ...
+│   ├── styles.css         # Bootstrap + SB Admin
+│   └── sied-design.css    # Diseño personalizado SIED
+├── index.php              # Login
+├── principal.php          # Dashboard
+├── insumos.php            # Gestión de insumos
+├── users.php              # Gestión de usuarios
+├── reportes.php           # Reportes
+├── buscarIn.php           # Búsqueda avanzada
+├── register.php           # Registro de datos
+├── update.php             # Actualización de datos
+├── delete.php             # Eliminación de datos
+├── impri.php              # Exportación PDF
+├── respaldos.php          # Respaldos
+├── logout.php             # Cierre de sesión
+├── .env                   # Variables de entorno
+└── .htaccess              # Headers de seguridad
 ```
 
-> Nota: ajusta esta estructura según cómo estén organizadas realmente tus carpetas (modelos, vistas, controladores, etc.) antes de subir el repo.
+## Instalación
 
-## ⚙️ Instalación
+### Requisitos
 
-### Requisitos previos
-
-- Servidor con **Apache** y **PHP** (por ejemplo, XAMPP, WAMP o similar)
-- **MySQL** / MariaDB
-- Un navegador web moderno
+- PHP 8.2+
+- MySQL / MariaDB
+- Servidor web (Apache o PHP built-in server)
 
 ### Pasos
 
-1. **Clona el repositorio**
+1. Clonar el repositorio
    ```bash
-   git clone https://github.com/tu-usuario/tu-repositorio.git
+   git clone https://github.com/tu-usuario/sied.git
    ```
 
-2. **Coloca el proyecto en tu servidor local**
-   Copia la carpeta del proyecto dentro del directorio raíz de tu servidor (por ejemplo, `htdocs` en XAMPP).
+2. Configurar variables de entorno
+   ```bash
+   cp .env.example .env
+   # Editar .env con tus credenciales de base de datos
+   ```
 
-3. **Crea la base de datos manualmente**
-   Crea una base de datos en MySQL y al menos la tabla `usuarios`, con la siguiente estructura mínima:
-
+3. Crear las tablas en la base de datos
    ```sql
-   CREATE DATABASE sied;
-
-   USE sied;
-
-   CREATE TABLE usuarios (
-     id INT AUTO_INCREMENT PRIMARY KEY,
-     usuario VARCHAR(50) NOT NULL,
-     password VARCHAR(255) NOT NULL,
-     nombre VARCHAR(100) NOT NULL,
-     tipo_usuario VARCHAR(50) NOT NULL
-   );
+   CREATE TABLE direccion (id INT AUTO_INCREMENT PRIMARY KEY, nombre_direc VARCHAR(100));
+   CREATE TABLE departamento (id INT AUTO_INCREMENT PRIMARY KEY, nombre_direc VARCHAR(100), nombre_depar VARCHAR(100));
+   CREATE TABLE oficina (id INT AUTO_INCREMENT PRIMARY KEY, nombre_ofic VARCHAR(100), nombre_depar VARCHAR(100));
+   CREATE TABLE usuarios (id INT AUTO_INCREMENT PRIMARY KEY, usuario VARCHAR(50) UNIQUE, password VARCHAR(255), nombre VARCHAR(100), tipo_usuario INT DEFAULT 1);
+   CREATE TABLE insumo (id INT AUTO_INCREMENT PRIMARY KEY, cod VARCHAR(50), nombre_insu VARCHAR(100), marca VARCHAR(100), modelo VARCHAR(100), cantidad INT, encargado VARCHAR(100), detalle TEXT, nombre_direc VARCHAR(100), nombre_depar VARCHAR(100), nombre_ofic VARCHAR(100), observacion TEXT, fecha DATETIME DEFAULT CURRENT_TIMESTAMP);
    ```
 
-   Agrega las tablas adicionales que use tu sistema para el inventario y los activos (equipos, categorías, ubicaciones, etc.) según tu modelo de datos.
-
-4. **Configura la conexión a la base de datos**
-   Edita el archivo `conexion.php` con tus credenciales:
+4. Crear usuario administrador
    ```php
-   $conn = new mysqli("localhost", "usuario", "contraseña", "sied");
+   <?php
+   $hash = password_hash('tu contraseña', PASSWORD_DEFAULT);
+   // INSERT INTO usuarios (usuario, password, nombre, tipo_usuario) VALUES ('admin', '$hash', 'Administrador', 1);
    ```
 
-5. **Ejecuta el proyecto**
-   Abre tu navegador y visita:
+5. Ejecutar
+   ```bash
+   php -S localhost:8080
    ```
-   http://localhost/tu-proyecto/index.php
+
+6. Abrir en el navegador
+   ```
+   http://localhost:8080
    ```
 
-## 🔒 Seguridad — pendiente antes de producción
+## Seguridad
 
-Este proyecto está en desarrollo y aún tiene puntos de seguridad por resolver antes de un despliegue en producción:
+- Prepared statements en consultas SQL
+- Contraseñas con bcrypt
+- Protección CSRF en formularios
+- Headers de seguridad (.htaccess)
+- Validación de inputs
+- Variables de entorno en .env
 
-- Las consultas SQL del login deben migrarse a **sentencias preparadas (prepared statements)** para evitar inyección SQL.
-- Las contraseñas actualmente usan `sha1`, un algoritmo de hash obsoleto para credenciales; se recomienda migrar a `password_hash()` con `bcrypt`.
+## Licencia
 
-## 🗺️ Roadmap
+MIT — Ver archivo `LICENSE`
 
-- [ ] Módulo completo de gestión de activos
-- [ ] Reportes de auditoría exportables (PDF/Excel)
-- [ ] Recuperación de contraseña funcional
-- [ ] Mejoras de seguridad (prepared statements, hashing moderno)
+## Contacto
 
-
-## 📄 Licencia
-
-Este proyecto está bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
-
-## 📬 Contacto
-
-Desarrollado para el **GAD Cantonal Guaranda**. Para dudas o soporte, contacta al equipo de desarrollo.
+Desarrollado para el **GAD Cantonal Guaranda**.

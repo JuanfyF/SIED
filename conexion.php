@@ -1,6 +1,6 @@
-
 <?php
 
-$conn =  mysqli_connect('localhost', 'root', '1997', 'SIED');
+require_once __DIR__ . '/config/database.php';
+$conn = getDBConnection();
 
 ?>

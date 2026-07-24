@@ -1,20 +1,19 @@
 <?php 
+session_start();
 
-    
-$mysqlUserName      = 'root';
-$mysqlPassword      = '1997';
-$mysqlHostName      = 'localhost';
-$DbName             = 'SIED';
+if (!isset($_SESSION['id'])) {
+    header("Location: ../index.php");
+    exit;
+}
 
-Export_Database($mysqlHostName,$mysqlUserName,$mysqlPassword,$DbName,  $tables=false, $backup_name=false );
+require_once __DIR__ . '/../config/database.php';
 
-function Export_Database($host,$user,$pass,$name,  $tables=false, $backup_name=false )
+function Export_Database($conn, $tables=false, $backup_name=false )
 {
-    $mysqli = new mysqli($host,$user,$pass,$name); 
-    $mysqli->select_db($name); 
-    $mysqli->query("SET NAMES 'utf8'");
+    $conn->query("SET NAMES 'utf8'");
+    $name = $_ENV['DB_NAME'] ?? 'SIED';
 
-    $queryTables    = $mysqli->query('SHOW TABLES'); 
+    $queryTables = $conn->query('SHOW TABLES'); 
     while($row = $queryTables->fetch_row()) 
     { 
         $target_tables[] = $row[0]; 
@@ -25,20 +24,20 @@ function Export_Database($host,$user,$pass,$name,  $tables=false, $backup_name=f
     }
     foreach($target_tables as $table)
     {
-        $result         =   $mysqli->query('SELECT * FROM '.$table);  
-        $fields_amount  =   $result->field_count;  
-        $rows_num=$mysqli->affected_rows;     
-        $res            =   $mysqli->query('SHOW CREATE TABLE '.$table); 
-        $TableMLine     =   $res->fetch_row();
-        $content        = (!isset($content) ?  '' : $content) . "\n\n".$TableMLine[1].";\n\n";
+        $result = $conn->query('SELECT * FROM `'.addslashes($table).'`');  
+        $fields_amount = $result->field_count;  
+        $rows_num = $conn->affected_rows;     
+        $res = $conn->query('SHOW CREATE TABLE `'.addslashes($table).'`'); 
+        $TableMLine = $res->fetch_row();
+        $content = (!isset($content) ?  '' : $content) . "\n\n".$TableMLine[1].";\n\n";
 
-        for ($i = 0, $st_counter = 0; $i < $fields_amount;   $i++, $st_counter=0) 
+        for ($i = 0, $st_counter = 0; $i < $fields_amount; $i++, $st_counter=0) 
         {
             while($row = $result->fetch_row())  
-            { //when started (and every after 100 command cycle):
+            {
                 if ($st_counter%100 == 0 || $st_counter == 0 )  
                 {
-                        $content .= "\nINSERT INTO ".$table." VALUES";
+                    $content .= "\nINSERT INTO `".addslashes($table)."` VALUES";
                 }
                 $content .= "\n(";
                 for($j=0; $j<$fields_amount; $j++)  
@@ -54,11 +53,10 @@ function Export_Database($host,$user,$pass,$name,  $tables=false, $backup_name=f
                     }     
                     if ($j<($fields_amount-1))
                     {
-                            $content.= ',';
+                        $content.= ',';
                     }      
                 }
                 $content .=")";
-                //every after 100 command cycle [or at last line] ....p.s. but should be inserted 1 cycle eariler
                 if ( (($st_counter+1)%100==0 && $st_counter!=0) || $st_counter+1==$rows_num) 
                 {   
                     $content .= ";";
@@ -78,5 +76,8 @@ function Export_Database($host,$user,$pass,$name,  $tables=false, $backup_name=f
     header("Content-disposition: attachment; filename=\"".$backup_name."\"");  
     echo $content; exit;
 }
+
+$conn = getDBConnection();
+Export_Database($conn, $tables=false, $backup_name=false);
     
 ?>

@@ -1,0 +1,5 @@
+.env
+logs/
+SIEDv1.0.zip
+*.sql
+resumen_seguridad_sied.pdf

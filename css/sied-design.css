@@ -1,0 +1,766 @@
+@charset "UTF-8";
+
+/* ============================================
+   SIED Design System — Guaranda Identity
+   ============================================ */
+
+:root {
+  /* Color Tokens */
+  --sied-indigo: #1E3A5F;
+  --sied-indigo-light: #2A4A73;
+  --sied-indigo-dark: #152A45;
+  --sied-terracota: #C75B39;
+  --sied-terracota-light: #D4724F;
+  --sied-terracota-dark: #A84A2D;
+  --sied-dorado: #E8B84B;
+  --sied-dorado-light: #F0CC73;
+  --sied-gris-piedra: #F5F3F0;
+  --sied-carbon: #2D3436;
+  --sied-blanco: #FAFAF8;
+  --sied-success: #2D8B4E;
+  --sied-danger: #C0392B;
+  --sied-warning: #E8B84B;
+  --sied-info: #2980B9;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans Pro', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 0px;
+}
+
+/* ============================================
+   Base & Reset
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--sied-gris-piedra);
+  color: var(--sied-carbon);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--sied-indigo);
+  margin-bottom: var(--space-sm);
+}
+
+h1 { font-size: 2.25rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--sied-indigo);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   Sidebar — Gradient Indigo to Carbon
+   ============================================ */
+
+#layoutSidenav_nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: 1000;
+}
+
+#layoutSidenav_nav .sb-sidenav {
+  background: linear-gradient(180deg, var(--sied-indigo) 0%, var(--sied-indigo-dark) 100%);
+  border: none;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 0;
+}
+
+#layoutSidenav_nav .sb-sidenav .sb-sidenav-menu {
+  padding-top: var(--space-lg);
+}
+
+#layoutSidenav_nav .sb-sidenav-menu-heading {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: var(--space-md) var(--space-lg) var(--space-xs);
+  border: none;
+}
+
+#layoutSidenav_nav .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: var(--space-sm) var(--space-lg);
+  margin: 2px var(--space-sm);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+#layoutSidenav_nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#layoutSidenav_nav .nav-link.active {
+  background: var(--sied-terracota);
+  color: #fff;
+  font-weight: 600;
+}
+
+#layoutSidenav_nav .sb-nav-link-icon {
+  font-size: 1rem;
+  width: 24px;
+  text-align: center;
+  margin-right: var(--space-xs);
+}
+
+/* Mountain Silhouette — Sidebar Header */
+.sied-mountain-logo {
+  padding: var(--space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: var(--space-md);
+}
+
+.sied-mountain-logo .logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: var(--space-xs);
+}
+
+.sied-mountain-logo .logo-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.sied-mountain-svg {
+  width: 100%;
+  height: 40px;
+  margin-top: var(--space-sm);
+  opacity: 0.3;
+}
+
+/* Sidebar Footer */
+#layoutSidenav_nav .sb-sidenav-footer {
+  background: rgba(0, 0, 0, 0.2);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: var(--space-md) var(--space-lg);
+  color: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#layoutSidenav_nav .sb-sidenav-footer .small {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   Top Navigation Bar
+   ============================================ */
+
+.sb-topnav.navbar {
+  background: var(--sied-carbon);
+  border-bottom: 3px solid var(--sied-terracota);
+  padding: 0 var(--space-lg);
+  height: 60px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sb-topnav .navbar-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  padding-left: var(--space-xl);
+}
+
+.sb-topnav .nav-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 0.9rem;
+}
+
+.sb-topnav .nav-link:hover {
+  color: var(--sied-dorado) !important;
+}
+
+#sidebarToggle {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+#sidebarToggle:hover {
+  color: var(--sied-dorado);
+}
+
+/* ============================================
+   Main Content Area
+   ============================================ */
+
+#layoutSidenav_content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+#layoutSidenav_content main {
+  padding: var(--space-xl);
+  max-width: 1400px;
+}
+
+/* ============================================
+   Cards & Metrics
+   ============================================ */
+
+.card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--sied-indigo);
+  padding: var(--space-md) var(--space-lg);
+}
+
+/* Metric Cards — Left Border Accent */
+.metric-card {
+  border-left: 4px solid var(--sied-terracota);
+  border-radius: 10px;
+  padding: var(--space-lg);
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: var(--sied-terracota);
+  opacity: 0.05;
+  border-radius: 0 10px 0 80px;
+}
+
+.metric-card .metric-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--sied-indigo);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.metric-card .metric-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--sied-carbon);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-card.success { border-left-color: var(--sied-success); }
+.metric-card.success::after { background: var(--sied-success); }
+.metric-card.warning { border-left-color: var(--sied-warning); }
+.metric-card.warning::after { background: var(--sied-warning); }
+.metric-card.info { border-left-color: var(--sied-info); }
+.metric-card.info::after { background: var(--sied-info); }
+
+/* ============================================
+   Tables
+   ============================================ */
+
+.table {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  background: var(--sied-indigo);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--space-md) var(--space-lg);
+  border: none;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--sied-gris-piedra);
+}
+
+.table tbody tr:hover {
+  background: rgba(30, 58, 95, 0.04);
+}
+
+.table td {
+  padding: var(--space-md) var(--space-lg);
+  vertical-align: middle;
+}
+
+/* Data in monospace */
+.table .text-code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--sied-gris-piedra);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.btn-primary {
+  background: var(--sied-terracota);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--sied-terracota-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(199, 91, 57, 0.3);
+}
+
+.btn-secondary {
+  background: var(--sied-indigo);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background: var(--sied-indigo-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+}
+
+.btn-success {
+  background: var(--sied-success);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--sied-danger);
+  color: #fff;
+}
+
+.btn-outline-primary {
+  background: transparent;
+  color: var(--sied-terracota);
+  border: 2px solid var(--sied-terracota);
+}
+
+.btn-outline-primary:hover {
+  background: var(--sied-terracota);
+  color: #fff;
+}
+
+/* ============================================
+   Forms
+   ============================================ */
+
+.form-control, .form-select {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--sied-indigo);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+}
+
+.form-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--sied-carbon);
+  margin-bottom: var(--space-xs);
+}
+
+/* ============================================
+   Badges & Labels
+   ============================================ */
+
+.badge {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.35em 0.75em;
+  border-radius: 4px;
+}
+
+.badge-indigo {
+  background: var(--sied-indigo);
+  color: #fff;
+}
+
+.badge-terracota {
+  background: var(--sied-terracota);
+  color: #fff;
+}
+
+.badge-dorado {
+  background: var(--sied-dorado);
+  color: var(--sied-carbon);
+}
+
+/* ============================================
+   Welcome Section — Dashboard Hero
+   ============================================ */
+
+.welcome-section {
+  background: linear-gradient(135deg, var(--sied-indigo) 0%, var(--sied-indigo-light) 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: var(--sied-terracota);
+  opacity: 0.1;
+  border-radius: 50%;
+}
+
+.welcome-section::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  right: 5%;
+  width: 200px;
+  height: 200px;
+  background: var(--sied-dorado);
+  opacity: 0.1;
+  border-radius: 50%;
+}
+
+.welcome-section h2 {
+  color: #fff;
+  font-size: 1.75rem;
+  margin-bottom: var(--space-sm);
+}
+
+.welcome-section p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  margin: 0;
+  max-width: 600px;
+}
+
+/* ============================================
+   Mountain Divider — Section Separator
+   ============================================ */
+
+.mountain-divider {
+  width: 100%;
+  height: 60px;
+  margin: var(--space-xl) 0;
+  opacity: 0.15;
+}
+
+/* ============================================
+   Dropdown Menu
+   ============================================ */
+
+.dropdown-menu {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: var(--space-xs) 0;
+}
+
+.dropdown-item {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: var(--space-sm) var(--space-lg);
+  transition: background 0.15s ease;
+}
+
+.dropdown-item:hover {
+  background: var(--sied-gris-piedra);
+  color: var(--sied-indigo);
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  background: var(--sied-indigo);
+  color: #fff;
+  border-radius: 12px 12px 0 0;
+  padding: var(--space-lg);
+}
+
+.modal-header .btn-close {
+  filter: brightness(0) invert(1);
+}
+
+.modal-body {
+  padding: var(--space-xl);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+#layoutSidenav_content footer {
+  background: var(--sied-carbon);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  padding: var(--space-lg);
+  text-align: center;
+  border-top: 3px solid var(--sied-terracota);
+  margin-top: var(--space-2xl);
+}
+
+#layoutSidenav_content footer a {
+  color: var(--sied-dorado);
+  text-decoration: none;
+}
+
+#layoutSidenav_content footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   Alerts
+   ============================================ */
+
+.alert {
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  border: none;
+}
+
+.alert-success {
+  background: rgba(45, 139, 78, 0.1);
+  color: var(--sied-success);
+  border-left: 4px solid var(--sied-success);
+}
+
+.alert-danger {
+  background: rgba(192, 57, 43, 0.1);
+  color: var(--sied-danger);
+  border-left: 4px solid var(--sied-danger);
+}
+
+/* ============================================
+   Calendar Integration
+   ============================================ */
+
+.calendar {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.calendar-header {
+  background: var(--sied-indigo);
+  color: #fff;
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.calendar-day:hover {
+  background: var(--sied-gris-piedra);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 992px) {
+  #layoutSidenav_nav {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  #layoutSidenav_nav.show {
+    transform: translateX(0);
+  }
+
+  #layoutSidenav_content {
+    margin-left: 0;
+  }
+
+  .metric-card .metric-value {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  #layoutSidenav_content main {
+    padding: var(--space-md);
+  }
+
+  .welcome-section {
+    padding: var(--space-lg);
+  }
+
+  .welcome-section h2 {
+    font-size: 1.25rem;
+  }
+
+  .metric-card {
+    padding: var(--space-md);
+  }
+
+  .metric-card .metric-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* ============================================
+   Scrollbar Custom
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sied-gris-piedra);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sied-indigo);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sied-indigo-dark);
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+  #layoutSidenav_nav,
+  .sb-topnav,
+  footer {
+    display: none !important;
+  }
+
+  #layoutSidenav_content {
+    margin-left: 0 !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}

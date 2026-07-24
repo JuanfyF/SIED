@@ -1,40 +1,50 @@
 <?php
+session_start();
 
-// Name of the data file
-$filename = $_POST['archive'];;
-// MySQL host
-$mysqlHost = 'localhost';
-// MySQL username
-$mysqlUser = 'root';
-// MySQL password
-$mysqlPassword = '1997';
-// Database name
-$mysqlDatabase = 'SIED2';
+if (!isset($_SESSION['id'])) {
+    header("Location: ../index.php");
+    exit;
+}
 
-// Connect to MySQL server
-$link = mysqli_connect($mysqlHost, $mysqlUser, $mysqlPassword, $mysqlDatabase) or die('Error connecting to MySQL Database: ' . mysqli_error($link));
+require_once __DIR__ . '/../config/database.php';
 
+if (!validateCSRFToken()) {
+    die("Token CSRF invalido.");
+}
+
+$link = getDBConnection();
+
+// Validar archivo
+if (!isset($_POST['archive']) || empty($_POST['archive'])) {
+    die("No se ha proporcionado un archivo.");
+}
+
+$filename = basename($_POST['archive']);
+$ext = pathinfo($filename, PATHINFO_EXTENSION);
+if (strtolower($ext) !== 'sql') {
+    die("Solo se permiten archivos SQL.");
+}
+
+$filepath = __DIR__ . '/' . $filename;
+if (!file_exists($filepath)) {
+    die("Archivo no encontrado: " . htmlspecialchars($filename));
+}
 
 $tempLine = '';
-// Read in the full file
-$lines = file($filename);
-// Loop through each line
+$lines = file($filepath);
 foreach ($lines as $line) {
-
-    // Skip it if it's a comment
     if (substr($line, 0, 2) == '--' || $line == '')
         continue;
 
-    // Add this line to the current segment
     $tempLine .= $line;
-    // If its semicolon at the end, so that is the end of one query
     if (substr(trim($line), -1, 1) == ';')  {
-        // Perform the query
-        mysqli_query($link, $tempLine) or print("Error in " . $tempLine .":". mysqli_error($link));
-        // Reset temp variable to empty
+        $stmt = $link->prepare($tempLine);
+        if ($stmt) {
+            $stmt->execute();
+            $stmt->close();
+        }
         $tempLine = '';
     }
 }
- echo "Tables imported successfully";
-
+echo "Tables imported successfully";
 ?>
